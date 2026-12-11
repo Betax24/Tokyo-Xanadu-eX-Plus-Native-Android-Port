@@ -130,6 +130,6 @@ SHA-256 of the final local build:
 
 ## Credits and legal notice
 
-The custom Android frontend and project integration are developed by Betax24. The integrated runtime builds on [DroidPlay Core](https://github.com/enjoyerofslop/droidplay-core) and its contributors; upstream components remain subject to their respective licenses. Required license and copyright notices must be retained in any distribution.
+The custom Android frontend and project integration are developed by Betax24. The integrated runtime builds on [nxnative-android](https://github.com/RogelioLB/nxnative-android) and its contributors; upstream components remain subject to their respective licenses. Required license and copyright notices must be retained in any distribution.
 
 Tokyo Xanadu eX+ and its associated characters, game code, artwork, fonts and trademarks belong to their respective rights holders. This unofficial project is not affiliated with or endorsed by Nihon Falcom or Nintendo. The full game data is not distributed here. Any distribution of proprietary executable modules or other assets requires appropriate authorization. Users must supply legally obtained compatible game data.
