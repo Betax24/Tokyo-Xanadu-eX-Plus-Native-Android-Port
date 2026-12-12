@@ -5,7 +5,7 @@
 [![Graphics](https://img.shields.io/badge/Graphics-Vulkan%20%2F%20Custom%20Turnip%20Drivers-blue.svg)](#graphics--custom-gpu-driver-manager)
 [![Telegram](https://img.shields.io/badge/Telegram-Betax24%20Updates-2CA5E0?logo=telegram)](https://t.me/betax2)
 
-A native 64-bit ARM (`arm64-v8a`) Android port of **Tokyo Xanadu eX+** featuring hardware-accelerated Vulkan rendering, custom Mesa Turnip / Adreno GPU driver injection, an interactive drag-and-drop touch layout editor, a live draggable performance OSD, and portable ZIP save export/import.
+A native 64-bit ARM (`arm64-v8a`) Android port of **Nintendo Switch version of Tokyo Xanadu eX+** featuring hardware-accelerated Vulkan rendering, custom Mesa Turnip / Adreno GPU driver injection, an interactive drag-and-drop touch layout editor, a live draggable performance OSD, and portable ZIP save export/import.
 
 > **Join the Betax24 Telegram Channel for new ports, performance updates, and data links:**  
 > 👉 **[https://t.me/betax2](https://t.me/betax2)**
