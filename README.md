@@ -16,9 +16,9 @@ A native 64-bit ARM (`arm64-v8a`) Android port of **Nintendo Switch version Toky
 
 <!-- Replace the placeholder links below with your uploaded GitHub screenshot URLs -->
 | Main Launcher | Settings & Driver Manager | In-Game Gameplay |
-| :---: | :---: | :---: |
+| :---: | :---: |
 | ![Launcher Menu](https://github.com/user-attachments/assets/e3d545be-af40-491e-acbe-94a58afef6ac)
- | ![In-Game Gameplay](https://via.placeholder.com/640x360?text=Gameplay+Screenshot) |
+ | ![In-Game Gameplay]([https://via.placeholder.com/640x360?text=Gameplay+Screensho](https://github.com/user-attachments/assets/c6741de2-765b-43a3-bc29-3f0a6bd920ed)t) |
 | *Custom launcher with quick play, saves & folder browser* | *Native Vulkan rendering with customizable controls & OSD* |
 
 ---
