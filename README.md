@@ -57,7 +57,7 @@ A native 64-bit ARM (`arm64-v8a`) Android port of **Nintendo Switch version Toky
 ## System Requirements
 
 - **OS:** Android 10 (API 29) or newer (64-bit `arm64-v8a` only)
-- **Processor / GPU:** Snapdragon 700 / 800 series or newer recommended (Vulkan 1.1+ required; Qualcomm Adreno GPUs support custom Turnip drivers)
+- **Processor / GPU:** Snapdragon 600 / 700 / 800 series or newer recommended (Vulkan 1.1+ required; Qualcomm Adreno GPUs support custom Turnip drivers)
 - **RAM:** 6 GB minimum (8 GB+ recommended)
 - **Storage:** ~8 GB free space for extracted game data and unpacked shader cache
 
