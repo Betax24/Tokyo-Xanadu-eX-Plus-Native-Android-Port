@@ -1,13 +1,13 @@
 # Tokyo Xanadu eX+ — Native Android Port (ARM64)
 
-[![Version](https://img.shields.io/badge/Version-1.0-amber.svg)](https://github.com/Betax24/Tokyo-Xanadu-eX-Plus-Native-Android-Port/releases)
+[![Version](https://img.shields.io/badge/Version-1.1-amber.svg)](https://github.com/Betax24/Tokyo-Xanadu-eX-Plus-Native-Android-Port/releases)
 [![Platform](https://img.shields.io/badge/Platform-Android%2010%2B%20(ARM64)-brightgreen.svg)](#system-requirements)
-[![Graphics](https://img.shields.io/badge/Graphics-Vulkan%20%2F%20Custom%20Turnip%20Drivers-blue.svg)](#graphics--custom-gpu-driver-manager)
+[![Graphics](https://img.shields.io/badge/Graphics-Vulkan%20%2F%20Adreno%2C%20Mali%20%26%20Xclipse%20Drivers-blue.svg)](#graphics--smart-gpu-driver-manager)
 [![Telegram](https://img.shields.io/badge/Telegram-Betax24%20Updates-2CA5E0?logo=telegram)](https://t.me/betax2)
 
-A native 64-bit ARM (`arm64-v8a`) Android port of **Nintendo Switch version Tokyo Xanadu eX+** featuring hardware-accelerated Vulkan rendering, custom Mesa Turnip / Adreno GPU driver injection, an interactive drag-and-drop touch layout editor, a live draggable performance OSD, and portable ZIP save export/import.
+A native 64-bit ARM (`arm64-v8a`) Android port of **Nintendo Switch version Tokyo Xanadu eX+** featuring hardware-accelerated Vulkan rendering, a **Smart GPU Driver Manager** supporting **Adreno, Mali, and Samsung Xclipse** custom drivers, an interactive drag-and-drop touch layout editor, configurable touch control modes (`Auto`, `Always On`, `Off`), a live draggable performance OSD, and portable ZIP save export/import.
 
-> **Join the Betax24 Telegram Channel for new ports, performance updates, and data links:**  
+> **Join the Betax24 Telegram Channel for new ports, performance updates, data links, and bug/graphics issue reports:**  
 > 👉 **[https://t.me/betax2](https://t.me/betax2)**
 
 ---
@@ -21,29 +21,41 @@ A native 64-bit ARM (`arm64-v8a`) Android port of **Nintendo Switch version Toky
 
 ---
 
+## What's New in v1.1
+
+- **Smart GPU Driver Manager (Mali & Xclipse Support Added):** Automatic hardware detection (`/dev/mali0`, `/dev/kgsl-3d0`, `panfrost`/`panthor`, and `amdgpu`/`sgpu`) with custom driver import support for **Mali** (`MaliSX2` / `PanVK`), **Adreno** (`Turnip` / `Qualcomm`), and **Samsung Xclipse** (`RADV`) GPUs.
+- **Touch Controls Visibility Modes (`Auto` / `Always On` / `Off`):** Choose whether on-screen controls auto-hide when a physical controller connects, stay always visible, or remain completely off—accessible from both **Settings → Controls** and the **in-game Quick Menu**.
+- **Touchscreen Input & Focus Fixes:** Improved touch overlay focus restoration, gesture/inset handling, and external controller detection stability.
+- **Expanded Mali GPU Telemetry:** Added live GPU utilization readout support for Mali `utilisation`, MediaTek GED, and ARM `devfreq` counters in the performance OSD.
+
+---
+
 ## Features
 
-### Graphics & Custom GPU Driver Manager
+### Graphics & Smart GPU Driver Manager
 - **Native ARM64 & Vulkan Renderer:** Runs natively on 64-bit ARM devices (`arm64-v8a`) with immersive edge-to-edge fullscreen and display-cutout safe-area support.
-- **Selectable Render Resolution:** Switch between **Auto**, **540p**, **720p**, **900p**, and **1080p** rendering targets.
+- **Screen Modes:** Switch between **Original**, **Balanced fullscreen**, and **Standard fullscreen** scaling.
+- **Selectable Render Resolution:** Switch between **Auto**, **540p**, **720p**, **900p**, and **1080p** scene rendering targets while keeping output and HUD crisp at 1080p.
 - **Console / Handheld Mode:** Toggle between **Handheld** and **Docked (Console)** rendering profiles.
-- **Vulkan Shader & Sync Controls:** Includes asynchronous shader pipeline compilation (**Fast Shader Loading**) to reduce stutter and configurable **Display Sync** presentation timing.
-- **Custom Turnip / Adreno Driver Loader (`adrenotools`):**
-  - Import custom Mesa Turnip `.zip` drivers directly from storage without root (validates `meta.json`/`metadata.json`, minimum Android API, and ARM64 ELF binaries).
+- **Vulkan Shader, Sync & Cache Controls:** Includes asynchronous shader pipeline compilation (**Fast Shader Loading**), configurable **Display Sync** presentation timing, and **Graphics Cache** memory management (**Automatic** or **Keep in memory**).
+- **Smart GPU Driver Manager (Adreno, Mali & Samsung Xclipse):**
+  - Automatically detects your device's GPU family and lets you import custom AdrenoTools `.zip` driver packages directly from storage without root (validates `meta.json`/`metadata.json`, minimum Android API, and ARM64 ELF binaries).
+  - Supports **Turnip / Qualcomm** (Adreno), **MaliSX2 / PanVK** (Mali), and **RADV** (Samsung Xclipse) packages.
   - **Automatic Fallback Protection:** Tracks driver startup health and automatically falls back to the stock system Vulkan driver if an incompatible custom driver fails to initialize.
 
 ### Real-Time Performance OSD & System Telemetry
-- **Draggable In-Game Performance Overlay:** Toggleable floating HUD displaying live **FPS** (color-coded for ≥30 FPS), **App CPU %**, **GPU %** (via Qualcomm KGSL hardware counters or Vulkan GPU busy timers), **Battery Temperature (°C)**, and **Android Thermal Status**.
-- **Persistent Custom Positioning:** Drag the OSD grip handle anywhere on screen—its position is saved automatically and can be reset anytime from the launcher.
-- **Built-In FPS Limiter & Device Monitor:** Configure frame-rate caps and inspect live available/total RAM and thermal status directly in **Settings → System**.
+- **Draggable In-Game Performance Overlay:** Toggleable floating HUD displaying live **FPS** (color-coded for ≥30 FPS), **App CPU %**, **GPU %** (via Qualcomm KGSL, ARM Mali / MediaTek GED / devfreq counters, or Vulkan GPU busy timers), **Battery Percentage & Temperature (°C)**, and **Android Thermal Status**.
+- **Persistent Custom Positioning:** Drag the OSD grip handle anywhere on screen—its position is saved automatically and can be reset anytime from **Settings → Performance**.
+- **Built-In FPS Limiter & Device Monitor:** Cap frame rates (**Off**, **30 FPS**, **45 FPS**, **60 FPS**) live in-game or from the launcher, and inspect live available/total RAM and thermal status in **Settings → System**.
 
 ### Touch Controls, Visual Layout Editor & Gamepad Support
+- **Touch Controls Modes (`Auto` / `Always On` / `Off`):** Switch between **Auto** (hides touch buttons when a physical gamepad is connected), **Always On** (keeps touch controls active even with an external controller/accessory connected), and **Off** directly from **Settings → Controls** or the **in-game Quick Menu**.
 - **Visual Drag-and-Drop Touch Layout Editor:** Pause the game anytime to drag and reposition all **12 control groups** (`Movement Stick`, `D-pad`, `ABXY`, `L`, `ZL`, `R`, `ZR`, `L3`, `R3`, `Minus`, `Plus`, and `Pause`) with real-time overlap collision prevention, plus one-tap **Save**, **Reset**, and **Cancel**.
 - **Full On-Screen Gamepad Tuning:**
-  - Adjust **Control Opacity** (`35%` to `100%`), **Pad Scale**, **Edge Inset**, and **Vertical Raise**.
-  - Tune **Camera Sensitivity** (`0.75x`–`1.5x`), **Camera Dead Zone** (`0.04`–`0.16`), and **Invert X / Invert Y** axes.
-  - Toggle individual **D-pad** and **L3 / R3** visibility, swap **ABXY** layout, customize **Rumble / Vibration Gain**, and use phone accelerometer shake detection.
-- **Plug-and-Play Physical Controllers:** Automatically detects Bluetooth and USB controllers, hides the on-screen touch controls while a physical gamepad is active, and supports full controller navigation inside the in-game pause menu (`≡`).
+  - Adjust **Control Opacity** (`20%`–`100%`), **Size** (`Small`, `Standard`, `Large`), **Side Spacing**, and **Button Height**.
+  - Tune **Camera Sensitivity** (`75%`–`150%`), **Camera Dead Zone** (`4%`–`16%`), and **Invert Horizontal / Vertical Camera** axes.
+  - Toggle individual **D-pad** and **L3 / R3** visibility, customize **Vibration** and **Vibration Strength** (`Low`, `Normal`, `High`), switch **Controller Mapping** (`Position` vs. `Button labels`), and use phone accelerometer shake detection.
+- **Plug-and-Play Physical Controllers:** Automatically detects Bluetooth and USB controllers and supports full controller navigation inside the in-game pause menu (`≡`).
 
 ### Storage Browser & Portable Save Management
 - **Full-Storage Folder Browser:** Browse both **Main Internal Storage** and external **SD Cards** to select your game folder from anywhere on the device.
@@ -57,7 +69,7 @@ A native 64-bit ARM (`arm64-v8a`) Android port of **Nintendo Switch version Toky
 ## System Requirements
 
 - **OS:** Android 10 (API 29) or newer (64-bit `arm64-v8a` only)
-- **Processor / GPU:** Snapdragon 600 / 700 / 800 series or newer recommended (Vulkan 1.1+ required; Qualcomm Adreno GPUs support custom Turnip drivers)
+- **Processor / GPU:** Qualcomm Snapdragon (Adreno), MediaTek Dimensity / Helio (Mali), Google Tensor (Mali), or Samsung Exynos (Mali / Xclipse) with Vulkan 1.1+ support
 - **RAM:** 6 GB minimum (8 GB+ recommended)
 - **Storage:** ~8 GB free space for extracted game data and unpacked shader cache
 
@@ -65,19 +77,24 @@ A native 64-bit ARM (`arm64-v8a`) Android port of **Nintendo Switch version Toky
 
 ## Installation Guide
 
-1. **Install the APK:** Download **`TokyoXanaduEXPlus-Port-v1.0.apk`** (`~17.3 MB`) from the **[Releases](https://github.com/Betax24/Tokyo-Xanadu-eX-Plus-Native-Android-Port/releases)** page and install it on your Android device.
+1. **Install or Update the APK:** Download **`TokyoXanaduEXPlus-Port-v1.1.apk`** (`~26.4 MB`) from the **[Releases](https://github.com/Betax24/Tokyo-Xanadu-eX-Plus-Native-Android-Port/releases)** page and install it on your Android device (can be installed directly over `v1.0` without losing saves or game data).
 2. **Extract the Game Data Bundle:** Download **`TokyoXanaduEXPlus.zip`** (`~6.8 GB`, link available on **[Telegram](https://t.me/betax2)**) and extract it anywhere on your internal storage or SD card so the extracted **`TokyoXanaduEXPlus`** folder contains both **`Tokyo Xanadu eX+.romfs`** and **`spv.zip`**.
 3. **Select Folder & Launch:** Open **Tokyo Xanadu eX+ Port**, grant **All Files Access** when prompted, navigate to the extracted **`TokyoXanaduEXPlus`** folder, and tap **SELECT GAME FOLDER AND PLAY**—the launcher will load the data, unpack shaders automatically, and boot the game.
 
 ---
 
-## Community & Support
+## Community, Bug Reports & Support
 
-- **Telegram Channel:** [https://t.me/betax2](https://t.me/betax2)
-- **Issues & Compatibility Reports:** Open an issue in the **[Issues](https://github.com/Betax24/Tokyo-Xanadu-eX-Plus-Native-Android-Port/issues)** tab with your phone model, Android version, GPU/Turnip driver version, and steps to reproduce.
+Encountered any bugs, crashes, or graphical glitches? Join our Telegram channel or open a GitHub issue to report it:
+
+- **Telegram Channel (Bug Reports & Updates):** [https://t.me/betax2](https://t.me/betax2)
+- **GitHub Issues:** [https://github.com/Betax24/Tokyo-Xanadu-eX-Plus-Native-Android-Port/issues](https://github.com/Betax24/Tokyo-Xanadu-eX-Plus-Native-Android-Port/issues)
+
+When reporting a bug or graphical issue, please include your **device model**, **SoC / GPU** (Adreno, Mali, or Xclipse), **Android version**, **selected GPU driver**, and steps to reproduce.
 
 ---
 
 ## Disclaimer
 
 This repository contains the Android launcher/runtime wrapper and documentation only. No copyrighted game files, ROMs, or proprietary assets are hosted in this repository. Users must provide their own legally obtained copy of *Tokyo Xanadu eX+*.
+
